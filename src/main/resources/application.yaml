@@ -76,6 +76,11 @@ spring:
               predicates:
                 - Path=/api/v1/metrics/payments-overview
                 - Method=GET,OPTIONS
+            - id: insights-route
+              uri: lb://insights
+              predicates:
+                - Path=/api/v1/insights/**
+                - Method=GET,OPTIONS
             - id: customers-route
               uri: lb://ordering
               predicates:
